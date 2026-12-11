@@ -1,113 +1,132 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>English 102 Practice</title>
+  <title>ENGN 102 Practice</title>
   <style>
     * { box-sizing: border-box; }
-    body { font-family: system-ui, sans-serif; background: #f5f7fb; margin: 0; padding: 16px; color: #18202c; }
-    .card { max-width: 720px; margin: 0 auto; background: #fff; border-radius: 16px; padding: 20px; box-shadow: 0 6px 24px rgba(0,0,0,.07); }
-    .filters { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
-    .fbtn { border: 1.5px solid #d9e0ec; background: #fff; color: #18202c; padding: 7px 12px; border-radius: 999px; font-size: 13px; font-weight: 600; cursor: pointer; }
-    .fbtn.active { background: #1f6feb; border-color: #1f6feb; color: #fff; }
-    .top { display: flex; justify-content: space-between; font-size: 14px; color: #5b6576; margin-bottom: 10px; }
-    .bar { height: 6px; background: #e8edf5; border-radius: 999px; overflow: hidden; margin-bottom: 14px; }
-    .bar > div { height: 100%; background: #1f6feb; width: 0; transition: width .2s; }
-    .q { font-size: 19px; font-weight: 700; margin: 10px 0 14px; direction: ltr; text-align: left; line-height: 1.45; }
-    .chart { margin: 10px 0 14px; padding: 10px; border: 1px solid #e3e8f2; border-radius: 12px; background: #fafcff; direction: ltr; }
+    body { font-family: system-ui, sans-serif; background: #0d131f; color: #e8eef8; margin: 0; padding: 14px; }
+    .wrap { max-width: 780px; margin: 0 auto; }
+    .row { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 10px; }
+    .pill { border: 1px solid #263247; background: #151e2e; color: #c7d4e8; padding: 7px 12px; border-radius: 10px; font-size: 13px; font-weight: 600; cursor: pointer; }
+    .pill.active { background: #1f6feb; border-color: #388bfd; color: #fff; }
+    .pill small { opacity: .8; margin-left: 4px; }
+    .head { display: flex; justify-content: space-between; align-items: baseline; margin: 12px 0 8px; }
+    .head h1 { font-size: 20px; margin: 0; }
+    .head span { font-size: 13px; color: #95a5bf; }
+    .barWrap { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+    .bar { flex: 1; height: 8px; background: #1c273b; border-radius: 999px; overflow: hidden; }
+    .bar > div { height: 100%; background: #36c2b4; width: 0; transition: width .2s; }
+    .card { background: #141d2d; border: 1px solid #243147; border-radius: 16px; padding: 18px; }
+    .meta { display: flex; justify-content: space-between; font-size: 12px; color: #8ea0bc; margin-bottom: 8px; }
+    .q { font-size: 18px; font-weight: 700; line-height: 1.45; margin: 6px 0 14px; }
+    .chart { margin: 8px 0 14px; padding: 10px; border: 1px solid #263247; border-radius: 12px; background: #f8fafd; }
     .chart svg { width: 100%; height: auto; display: block; }
-    button.opt { width: 100%; text-align: left; direction: ltr; padding: 13px 14px; margin: 7px 0; border: 1.5px solid #d9e0ec; border-radius: 12px; background: #fff; font-size: 16px; cursor: pointer; }
-    button.opt.right { background: #e8f8ee; border-color: #22a055; }
-    button.opt.wrong { background: #fdecec; border-color: #d93838; }
-    .gapRow { display: flex; gap: 8px; direction: ltr; margin: 10px 0; }
-    .gapRow input { flex: 1; padding: 12px 14px; font-size: 16px; border: 1.5px solid #cfd8e6; border-radius: 12px; }
-    .btn { padding: 11px 16px; border: 0; border-radius: 10px; background: #1f6feb; color: #fff; font-size: 15px; font-weight: 600; cursor: pointer; }
-    .btn.sec { background: #eef2f8; color: #18202c; }
-    .bank { display: flex; flex-wrap: wrap; gap: 8px; direction: ltr; margin: 10px 0; }
-    .chip { padding: 9px 13px; border: 1.5px solid #cfd8e6; border-radius: 10px; background: #f8fafd; font-size: 15px; cursor: grab; }
-    .chip.picked { border-color: #1f6feb; background: #e8f1ff; }
-    .slots { display: grid; gap: 8px; direction: ltr; margin: 10px 0; }
-    .slot { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 12px; border: 1.5px dashed #b8c4d8; border-radius: 12px; background: #fcfdff; font-size: 14px; }
-    .slot .drop { min-width: 125px; text-align: center; padding: 6px 10px; border-radius: 8px; background: #eef2f8; font-weight: 700; cursor: pointer; }
-    .slot.ok { border-color: #22a055; background: #e8f8ee; }
-    .slot.bad { border-color: #d93838; background: #fdecec; }
-    .exp { margin-top: 14px; padding: 12px 14px; border-radius: 12px; background: #f2f5fa; line-height: 1.6; display: none; }
-    .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+    button.opt { width: 100%; display: flex; align-items: center; gap: 10px; text-align: left; padding: 12px 14px; margin: 7px 0; border: 1px solid #28364e; border-radius: 12px; background: #192438; color: #e8eef8; font-size: 15px; cursor: pointer; }
+    button.opt .tag { width: 24px; height: 24px; border-radius: 999px; background: #23324b; display: inline-grid; place-items: center; font-size: 12px; font-weight: 700; flex: none; }
+    button.opt.right { background: #133829; border-color: #2ea043; }
+    button.opt.wrong { background: #3d1920; border-color: #f85149; }
+    .gapRow { display: flex; gap: 8px; margin: 8px 0; }
+    .gapRow input { flex: 1; padding: 12px; border-radius: 10px; border: 1px solid #30415d; background: #0f1726; color: #fff; font-size: 15px; }
+    .btn { padding: 10px 15px; border: 0; border-radius: 10px; background: #1f6feb; color: #fff; font-size: 14px; font-weight: 600; cursor: pointer; }
+    .btn.sec { background: #1d293d; color: #d5e0f0; border: 1px solid #2b3b56; }
+    .bank { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0; }
+    .chip { padding: 8px 12px; border: 1px solid #324461; border-radius: 10px; background: #1b273b; color: #e8eef8; font-size: 14px; cursor: grab; }
+    .chip.picked { border-color: #36c2b4; background: #16373a; }
+    .slots { display: grid; gap: 8px; margin: 8px 0; }
+    .slot { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 9px 11px; border: 1px dashed #364968; border-radius: 10px; font-size: 14px; }
+    .slot .drop { min-width: 120px; text-align: center; padding: 6px 10px; border-radius: 8px; background: #213049; font-weight: 700; cursor: pointer; }
+    .slot.ok { border-color: #2ea043; background: #133829; }
+    .slot.bad { border-color: #f85149; background: #3d1920; }
+    .exp { margin-top: 12px; padding: 11px 13px; border-radius: 10px; background: #101827; border: 1px solid #25334a; color: #c7d6ec; font-size: 14px; display: none; }
+    .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
   </style>
 </head>
 <body>
-  <div class="card">
-    <div class="filters" id="filters"></div>
-    <div class="top"><span id="prog"></span><span id="score"></span></div>
-    <div class="bar"><div id="fill"></div></div>
-    <div class="q" id="q"></div>
-    <div class="chart" id="chart" style="display:none"></div>
-    <div id="work"></div>
-    <div class="exp" id="exp"></div>
-    <div class="actions">
-      <button class="btn" id="next" style="display:none" onclick="nextQ()">التالي</button>
-      <button class="btn sec" id="retryWrong" style="display:none" onclick="startWrong()">إعادة الأخطاء فقط</button>
+  <div class="wrap">
+    <div class="row" id="units"></div>
+    <div class="row" id="sets"></div>
+    <div class="head"><h1 id="title">Unit 5</h1><span id="count"></span></div>
+    <div class="barWrap">
+      <button class="btn sec" onclick="resetSet()">Reset set</button>
+      <div class="bar"><div id="fill"></div></div>
+      <span id="prog"></span>
+    </div>
+    <div class="card">
+      <div class="meta"><span id="kind"></span><span id="score"></span></div>
+      <div class="q" id="q"></div>
+      <div class="chart" id="chart" style="display:none"></div>
+      <div id="work"></div>
+      <div class="exp" id="exp"></div>
+      <div class="actions">
+        <button class="btn" id="next" style="display:none" onclick="nextQ()">Next</button>
+        <button class="btn sec" id="retryWrong" style="display:none" onclick="startWrong()">Retry wrong</button>
+      </div>
     </div>
   </div>
   <script>
-    const chartDVD = '<svg viewBox="0 0 420 190"><text x="10" y="16" font-size="12" font-weight="700" fill="#18202c">Unit 8 Fig 1: DVD vs Streaming ($ millions)</text><line x1="40" y1="30" x2="40" y2="155" stroke="#9aa6b8"/><line x1="40" y1="155" x2="400" y2="155" stroke="#9aa6b8"/><text x="8" y="42" font-size="10" fill="#5b6576">16k</text><text x="12" y="96" font-size="10" fill="#5b6576">8k</text><text x="26" y="156" font-size="10" fill="#5b6576">0</text><polyline fill="none" stroke="#1f7a4c" stroke-width="3" points="50,42 125,68 200,96 275,112 385,122"/><polyline fill="none" stroke="#1f6feb" stroke-width="3" points="50,126 125,112 200,96 275,76 385,40"/><circle cx="200" cy="96" r="4.5" fill="#d93838"/><text x="42" y="172" font-size="10" fill="#5b6576">2010</text><text x="188" y="172" font-size="10" font-weight="700" fill="#d93838">2014</text><text x="372" y="172" font-size="10" fill="#5b6576">2019</text><text x="250" y="28" font-size="10" fill="#1f7a4c">- DVD</text><text x="305" y="28" font-size="10" fill="#1f6feb">- Streaming</text></svg>';
-    const chartInequality = '<svg viewBox="0 0 420 190"><text x="10" y="16" font-size="12" font-weight="700" fill="#18202c">Unit 8 Fig 2: US Income Groups (1970-2020)</text><line x1="45" y1="30" x2="45" y2="155" stroke="#9aa6b8"/><line x1="45" y1="155" x2="360" y2="155" stroke="#9aa6b8"/><polyline fill="none" stroke="#d93838" stroke-width="3" points="55,142 150,118 250,82 350,36"/><polyline fill="none" stroke="#1f6feb" stroke-width="2.5" points="55,146 150,132 250,112 350,88"/><polyline fill="none" stroke="#22a055" stroke-width="2" points="55,150 150,145 250,139 350,128"/><polyline fill="none" stroke="#222" stroke-width="2" points="55,153 150,152 250,151 350,150"/><text x="356" y="40" font-size="10" font-weight="700" fill="#d93838">Top 5% (480k)</text><text x="356" y="92" font-size="10" fill="#1f6feb">Top 20% (269k)</text><text x="356" y="131" font-size="10" fill="#22a055">4th (115k)</text><text x="356" y="153" font-size="10" fill="#222">Bottom (15k)</text><text x="48" y="172" font-size="10" fill="#5b6576">1970</text><text x="338" y="172" font-size="10" fill="#5b6576">2020</text></svg>';
-    const chartFlatFluctuate = '<svg viewBox="0 0 420 155"><text x="10" y="16" font-size="12" font-weight="700" fill="#18202c">Unit 8 Graph Pattern</text><line x1="35" y1="28" x2="35" y2="135" stroke="#9aa6b8"/><line x1="35" y1="135" x2="395" y2="135" stroke="#9aa6b8"/><polyline fill="none" stroke="#7c2d3a" stroke-width="3" points="45,92 185,92 215,62 245,112 280,55 315,116 350,65 385,92"/></svg>';
-
+    const chartDVD = '<svg viewBox="0 0 420 185"><text x="10" y="16" font-size="12" font-weight="700" fill="#18202c">Unit 8 Fig 1: DVD vs Streaming ($M)</text><line x1="40" y1="28" x2="40" y2="150" stroke="#9aa6b8"/><line x1="40" y1="150" x2="400" y2="150" stroke="#9aa6b8"/><polyline fill="none" stroke="#1f7a4c" stroke-width="3" points="50,40 125,66 200,94 275,110 385,120"/><polyline fill="none" stroke="#1f6feb" stroke-width="3" points="50,124 125,110 200,94 275,74 385,38"/><circle cx="200" cy="94" r="4.5" fill="#d93838"/><text x="42" y="168" font-size="10" fill="#5b6576">2010</text><text x="188" y="168" font-size="10" font-weight="700" fill="#d93838">2014</text><text x="372" y="168" font-size="10" fill="#5b6576">2019</text></svg>';
+    const chartIneq = '<svg viewBox="0 0 420 185"><text x="10" y="16" font-size="12" font-weight="700" fill="#18202c">Unit 8 Fig 2: US Income (1970-2020)</text><line x1="40" y1="28" x2="40" y2="150" stroke="#9aa6b8"/><line x1="40" y1="150" x2="355" y2="150" stroke="#9aa6b8"/><polyline fill="none" stroke="#d93838" stroke-width="3" points="50,138 145,115 245,80 345,35"/><polyline fill="none" stroke="#1f6feb" stroke-width="2.5" points="50,143 145,129 245,110 345,86"/><polyline fill="none" stroke="#222" stroke-width="2" points="50,148 145,147 245,146 345,145"/><text x="360" y="40" font-size="10" font-weight="700" fill="#d93838">Top 5%</text><text x="360" y="90" font-size="10" fill="#1f6feb">Top 20%</text><text x="360" y="148" font-size="10" fill="#222">Bottom</text></svg>';
+    const PER_SET = 10;
     const questions = [
-      { unit: 5, type: "gap", q: "[U5 · Gap] My doctor told me to _____ salt, not stop completely.", accept: ["cut down on"], ar: "تقليل الشيء بدون قطعه تمامًا هو cut down on.", en: "cut down on = eat or drink less" },
-      { unit: 5, type: "gap", q: "[U5 · Gap] Reem _____ the flu last week, so she missed two classes.", accept: ["came down with"], ar: "انتبه للزمن الماضي (last week): came down with.", en: "come down with -> came down with" },
-      { unit: 5, type: "drag", q: "[U5 · Drag/Tap] Match each phrasal verb to its meaning.", pairs: [["recover from an illness", "get over"], ["stop an unhealthy habit", "give up"], ["start a new hobby", "take up"]], ar: "get over للتعافي، give up للترك النهائي، وtake up لبداية هواية.", en: "get over | give up | take up" },
-      { unit: 5, type: "drag", q: "[U5 · Drag/Tap] Match each paragraph of 'Keep fit!' to its heading.", pairs: [["P2: sitting 7+ hours a day", "Get out of your chair!"], ["P4: running & housework", "Exercise can be free."], ["P5: 10-minute chunks", "But I don't have time!"]], ar: "اربط الفكرة المتكررة في الفقرة بالعنوان.", en: "P2 chair | P4 free | P5 time" },
-      { unit: 5, q: "[U5 · T/F/DNS] Obesity text: 'Every restaurant in Europe lists calories on menus.'", options: ["True", "False", "Do Not Say"], answer: 2, ar: "لم يذكر النص كل مطاعم أوروبا، فالحكم Do Not Say.", en: "Not stated -> Do Not Say" },
-      { unit: 5, q: "[U5 · Writing] Healthy-habit essay: which sentence fits Body 1 in third person?", options: ["Daily walking helps adults lower stress without gym fees.", "You should walk so your stress drops.", "I walk because I love parks."], answer: 0, ar: "في Body 1 اجمع المزايا بأسماء عامة مثل adults، وابتعد عن I وyou.", en: "Body 1 = advantages + general nouns" },
-      { unit: 5, q: "[U5 · Spelling] Which word is spelled INCORRECTLY?", options: ["recognition", "encouragement", "enviroment", "participation"], answer: 2, ar: "ينقص حرف n قبل m؛ الصحيح environment.", en: "Correct spelling: environment" },
-      { unit: 6, type: "drag", q: "[U6 · Drag/Tap] Match each certainty percentage to the book's phrase.", pairs: [["100%", "will definitely"], ["90%", "will probably"], ["50%", "could possibly"], ["20%", "probably won't"]], ar: "احفظ السلم كاملًا، ومعه 0% = definitely won't.", en: "100 / 90 / 50 / 20 / 0%" },
-      { unit: 6, type: "gap", q: "[U6 · Gap] Genetic modification _____ be very controversial before the end of the decade. (20%)", accept: ["probably won't", "probably will not"], ar: "نسبة 20% تعني استبعادًا غير جازم: probably won't.", en: "20% = probably won't" },
-      { unit: 6, q: "[U6 · Use of make] 'Water and weights make the mechanical clocks work.' Here 'make' means _____.", options: ["force", "cause", "produce"], answer: 1, ar: "تأثير ميكانيكي يسبّب الحركة (cause)، لا إكراه لشخص.", en: "make = cause (vs. force / produce)" },
-      { unit: 6, type: "gap", q: "[U6 · Gap] Add the prefix: After the earthquake, the city had to _____build many houses.", accept: ["re"], ar: "البادئة re- تفيد التكرار والإعادة: rebuild.", en: "re- = again" },
-      { unit: 6, q: "[U6 · T/F/DNS] Deepfakes text: 'Only film studios can make deepfakes today.'", options: ["True", "False", "Do Not Say"], answer: 1, ar: "خطأ: الفقرة 1 تذكر أن أي شخص يستطيع إنشاءها الآن.", en: "False: anyone can create a deepfake now" },
-            { unit: 7, type: "drag", q: "[U7 Match] Match each Thrifting paragraph to its heading.", pairs: [["P1: viral video & anger", "Popular but controversial"], ["P2: hobby, not poor", "Who are the new thrifters?"], ["P3: prices & 20% sold", "Hurting poor communities?"]], en: "P1 controversial | P2 new thrifters | P3 poor communities" },
-      { unit: 7, q: "[U7 T/F/DNS] Thrifting text: Second-hand clothing stores are a new trend.", options: ["True", "False", "Do Not Say"], answer: 1, en: "False: appeared in the 19th century" },
-      { unit: 7, q: "[U7 Writing] Customers discard old clothes fast. _____ habit raises cotton demand.", options: ["This", "They", "Ones"], answer: 0, en: "Cohesion: this + summary noun" },
-      { unit: 7, q: "[U7 Writing] Fast-fashion essay: where do textile waste and low wages go?", options: ["Introduction", "Body 1 (advantages)", "Body 2 (disadvantages)"], answer: 2, en: "Body 2 = disadvantages" },
-      { unit: 7, q: "[U7 Spelling] Which word is spelled INCORRECTLY?", options: ["overseas", "multinational", "outsourse", "ethical"], answer: 2, en: "Correct spelling: outsource" },
-      { unit: 8, svg: chartDVD, q: "[U8 Graph] In Fig 1, when did DVD revenue equal streaming revenue?", options: ["2010", "2014", "2019"], answer: 1, en: "The two lines cross in 2014" },
-      { unit: 8, svg: chartInequality, q: "[U8 Graph] In Fig 2, what does the steep red line show?", options: ["Top 5% incomes grew much faster than lower groups.", "All groups grew at the same speed.", "Bottom group earned more than Top 5%."], answer: 0, en: "Steeper climb = widening inequality" },
-      { unit: 8, svg: chartFlatFluctuate, q: "[U8 Graph] Which description matches this line?", options: ["Did not change at first, then fluctuated.", "Fell steadily from start to end.", "Rose sharply, then stayed flat."], answer: 0, en: "flat -> fluctuate" },
-      { unit: 8, type: "gap", q: "[U8 Gap] Sales rose sharply. -> There was a sharp rise _____ sales.", accept: ["in"], en: "a sharp rise in + topic" },
-      { unit: 8, type: "gap", q: "[U8 Gap] If I _____ (be) a millionaire, I would travel everywhere.", accept: ["were", "was"], en: "Second conditional: If + were/was, would + verb" },
-      { unit: 8, q: "[U8 Writing] Which ending fits a 4-paragraph investment essay?", options: ["Restate thesis, sum up both sides, add brief opinion.", "Add three new charts.", "Repeat 'you must buy now'."], answer: 0, en: "Conclusion: restate + wrap up + brief opinion" },
-      { unit: 8, q: "[U8 Spelling] Which word is spelled INCORRECTLY?", options: ["fluctuate", "savings", "profesional", "economy"], answer: 2, en: "Correct spelling: professional" }
+      { unit: 5, cat: "Phrasal verbs", type: "gap", q: "My doctor told me to _____ salt, not stop completely.", accept: ["cut down on"], en: "cut down on = reduce" },
+      { unit: 5, cat: "Phrasal verbs", type: "gap", q: "Reem _____ the flu last week and missed class.", accept: ["came down with"], en: "Past tense: came down with" },
+      { unit: 5, cat: "Collocations", q: "Which collocation sounds natural?", options: ["heart illness", "heart disease", "fatty diet"], answer: 1, en: "Natural collocation: heart disease" },
+      { unit: 5, cat: "T/F/DNS", q: "Obesity text: Every restaurant in Europe lists calories.", options: ["True", "False", "Do Not Say"], answer: 2, en: "Not stated -> Do Not Say" },
+      { unit: 6, cat: "Certainty", type: "gap", q: "Genetic modification _____ be controversial by 2030. (20%)", accept: ["probably won't", "probably will not"], en: "20% = probably won't" },
+      { unit: 6, cat: "Use of make", q: "Water and weights make the clocks work. Make means _____.", options: ["force", "cause", "produce"], answer: 1, en: "make = cause" },
+      { unit: 6, cat: "Prefixes", type: "gap", q: "The city had to _____build many houses.", accept: ["re"], en: "re- = again" },
+      { unit: 6, cat: "Spelling", q: "Which word is spelled INCORRECTLY?", options: ["essential", "dehumanize", "artifical", "privacy"], answer: 2, en: "Correct: artificial" },
+      { unit: 7, cat: "Prepositions", q: "_____ low prices, fast fashion adds new styles weekly.", options: ["In addition to", "Rather than", "Apart from"], answer: 0, en: "Addition -> In addition to" },
+      { unit: 7, cat: "Vocab", type: "gap", q: "Copying a design breaks _____ law.", accept: ["copyright"], en: "copyright law" },
+      { unit: 7, cat: "T/F/DNS", q: "Thrifting text: Second-hand shops are a new trend.", options: ["True", "False", "Do Not Say"], answer: 1, en: "False: 19th century" },
+      { unit: 7, cat: "Spelling", q: "Which word is spelled INCORRECTLY?", options: ["overseas", "multinational", "outsourse", "ethical"], answer: 2, en: "Correct: outsource" },
+      { unit: 8, cat: "Graph", svg: chartDVD, q: "In Fig 1, when did DVD equal streaming revenue?", options: ["2010", "2014", "2019"], answer: 1, en: "Lines cross in 2014" },
+      { unit: 8, cat: "Graph", svg: chartIneq, q: "What does the steep red line show?", options: ["Top 5% grew fastest.", "All groups grew equally.", "Bottom beat Top 5%."], answer: 0, en: "Widening income gap" },
+      { unit: 8, cat: "Conditionals", type: "gap", q: "If I _____ (be) a millionaire, I would travel everywhere.", accept: ["were", "was"], en: "Second conditional" },
+      { unit: 8, cat: "Spelling", q: "Which word is spelled INCORRECTLY?", options: ["fluctuate", "savings", "profesional", "economy"], answer: 2, en: "Correct: professional" }
     ];
 
-    let activeUnit = 0, list = [...questions], i = 0, score = 0, locked = false, wrong = [], pickedWord = null;
+       let unit = 5, setIdx = 0, list = [], i = 0, score = 0, locked = false, wrong = [], picked = null;
     const norm = s => s.trim().toLowerCase().replace(/\s+/g, " ");
-
-    function renderFilters() {
-      const box = document.getElementById("filters");
-      box.innerHTML = "";
-      [[0, "All"], [5, "Unit 5"], [6, "Unit 6"], [7, "Unit 7"], [8, "Unit 8"]].forEach(([u, label]) => {
-        const b = document.createElement("button");
-        b.className = "fbtn" + (activeUnit === u ? " active" : "");
-        b.textContent = label;
-        b.onclick = () => {
-          activeUnit = u;
-          list = u === 0 ? [...questions] : questions.filter(q => q.unit === u);
-          i = 0; score = 0; wrong = [];
-          renderFilters();
-          show();
-        };
-        box.appendChild(b);
-      });
+    const unitPool = () => questions.filter(q => q.unit === unit);
+    function loadSet(u, s) {
+      unit = u; setIdx = s;
+      list = unitPool().slice(s * PER_SET, (s + 1) * PER_SET);
+      i = 0; score = 0; wrong = [];
+      renderNav(); show();
     }
-
+    function resetSet() { loadSet(unit, setIdx); }
+    function renderNav() {
+      const uBox = document.getElementById("units"); uBox.innerHTML = "";
+      [5, 6, 7, 8].forEach(u => {
+        const n = questions.filter(q => q.unit === u).length;
+        const b = document.createElement("button");
+        b.className = "pill" + (unit === u ? " active" : "");
+        b.innerHTML = "Unit " + u + " <small>" + n + "Q</small>";
+        b.onclick = () => loadSet(u, 0);
+        uBox.appendChild(b);
+      });
+      const pool = unitPool(), totalSets = Math.max(1, Math.ceil(pool.length / PER_SET));
+      const sBox = document.getElementById("sets"); sBox.innerHTML = "";
+      for (let s = 0; s < totalSets; s++) {
+        const cnt = pool.slice(s * PER_SET, (s + 1) * PER_SET).length;
+        const b = document.createElement("button");
+        b.className = "pill" + (setIdx === s ? " active" : "");
+        b.innerHTML = "Quiz " + (s + 1) + " <small>(" + cnt + ")</small>";
+        b.onclick = () => loadSet(unit, s);
+        sBox.appendChild(b);
+      }
+      document.getElementById("title").textContent = "Unit " + unit + " - Quiz " + (setIdx + 1);
+      document.getElementById("count").textContent = pool.length + " questions in unit";
+    }
     function show() {
-      locked = false; pickedWord = null;
+      locked = false; picked = null;
       const item = list[i], kind = item.type || "mcq";
-      document.getElementById("prog").textContent = (i + 1) + " / " + list.length;
+      document.getElementById("kind").textContent = item.cat || "Practice";
       document.getElementById("score").textContent = "Score: " + score;
+      document.getElementById("prog").textContent = (i + 1) + " / " + list.length;
       document.getElementById("fill").style.width = (((i + 1) / list.length) * 100) + "%";
       document.getElementById("q").textContent = item.q;
       const chart = document.getElementById("chart");
@@ -116,15 +135,13 @@
       document.getElementById("exp").style.display = "none";
       document.getElementById("next").style.display = "none";
       document.getElementById("retryWrong").style.display = wrong.length ? "inline-block" : "none";
-
-      const work = document.getElementById("work");
-      work.innerHTML = "";
-
+      const work = document.getElementById("work"); work.innerHTML = "";
       if (kind === "mcq") {
+        const letters = ["a", "b", "c", "d"];
         item.options.forEach((text, idx) => {
           const b = document.createElement("button");
           b.className = "opt";
-          b.textContent = text;
+          b.innerHTML = '<span class="tag">' + letters[idx] + "</span><span>" + text + "</span>";
           b.onclick = () => {
             if (locked) return;
             const btns = work.querySelectorAll(".opt");
@@ -135,89 +152,51 @@
           work.appendChild(b);
         });
       } else if (kind === "gap") {
-        const row = document.createElement("div");
-        row.className = "gapRow";
-        const inp = document.createElement("input");
-        inp.placeholder = "Type answer...";
-        inp.autocapitalize = "none";
-        const chk = document.createElement("button");
-        chk.className = "btn";
-        chk.textContent = "Check";
+        const row = document.createElement("div"); row.className = "gapRow";
+        const inp = document.createElement("input"); inp.placeholder = "Type answer..."; inp.autocapitalize = "none";
+        const chk = document.createElement("button"); chk.className = "btn"; chk.textContent = "Check";
         chk.onclick = () => {
           if (locked) return;
           const ok = item.accept.map(norm).includes(norm(inp.value));
-          inp.style.borderColor = ok ? "#22a055" : "#d93838";
           finish(ok, ok ? "" : "Answer: " + item.accept[0]);
         };
-        row.append(inp, chk);
-        work.appendChild(row);
+        row.append(inp, chk); work.appendChild(row);
       } else if (kind === "drag") {
-        const bank = document.createElement("div");
-        bank.className = "bank";
-        const words = item.pairs.map(p => p[1]).sort(() => Math.random() - 0.5);
-        words.forEach(w => {
-          const c = document.createElement("button");
-          c.type = "button";
-          c.className = "chip";
-          c.draggable = true;
-          c.textContent = w;
-          c.ondragstart = e => { pickedWord = w; e.dataTransfer.setData("text/plain", w); };
-          c.onclick = () => {
-            pickedWord = w;
-            bank.querySelectorAll(".chip").forEach(x => x.classList.remove("picked"));
-            c.classList.add("picked");
-          };
+        const bank = document.createElement("div"); bank.className = "bank";
+        item.pairs.map(p => p[1]).sort(() => Math.random() - 0.5).forEach(w => {
+          const c = document.createElement("button"); c.type = "button"; c.className = "chip"; c.draggable = true; c.textContent = w;
+          c.ondragstart = e => { picked = w; e.dataTransfer.setData("text/plain", w); };
+          c.onclick = () => { picked = w; bank.querySelectorAll(".chip").forEach(x => x.classList.remove("picked")); c.classList.add("picked"); };
           bank.appendChild(c);
         });
-        const slots = document.createElement("div");
-        slots.className = "slots";
+        const slots = document.createElement("div"); slots.className = "slots";
         item.pairs.forEach(([prompt, ans]) => {
-          const row = document.createElement("div");
-          row.className = "slot";
-          row.dataset.ans = ans;
-          const lbl = document.createElement("span");
-          lbl.textContent = prompt;
-          const drop = document.createElement("span");
-          drop.className = "drop";
-          drop.textContent = "Tap or drop";
-          drop.ondragover = e => e.preventDefault();
-          drop.ondrop = e => {
-            e.preventDefault();
-            const val = e.dataTransfer.getData("text/plain") || pickedWord;
-            if (val) { drop.textContent = val; drop.dataset.val = val; }
-          };
-          drop.onclick = () => {
-            if (pickedWord) { drop.textContent = pickedWord; drop.dataset.val = pickedWord; }
-          };
-          row.append(lbl, drop);
-          slots.appendChild(row);
+          const r = document.createElement("div"); r.className = "slot"; r.dataset.ans = ans;
+          const l = document.createElement("span"); l.textContent = prompt;
+          const d = document.createElement("span"); d.className = "drop"; d.textContent = "Tap or drop";
+          d.ondragover = e => e.preventDefault();
+          d.ondrop = e => { e.preventDefault(); const v = e.dataTransfer.getData("text/plain") || picked; if (v) { d.textContent = v; d.dataset.val = v; } };
+          d.onclick = () => { if (picked) { d.textContent = picked; d.dataset.val = picked; } };
+          r.append(l, d); slots.appendChild(r);
         });
-        const chk = document.createElement("button");
-        chk.className = "btn";
-        chk.textContent = "Check";
+        const chk = document.createElement("button"); chk.className = "btn"; chk.textContent = "Check";
         chk.onclick = () => {
           if (locked) return;
           let allOk = true;
           slots.querySelectorAll(".slot").forEach(s => {
-            const val = s.querySelector(".drop").dataset.val || "";
-            const ok = norm(val) === norm(s.dataset.ans);
+            const ok = norm(s.querySelector(".drop").dataset.val || "") === norm(s.dataset.ans);
             s.classList.add(ok ? "ok" : "bad");
-            if (!ok) {
-              allOk = false;
-              s.querySelector(".drop").textContent = s.dataset.ans;
-            }
+            if (!ok) { allOk = false; s.querySelector(".drop").textContent = s.dataset.ans; }
           });
           finish(allOk);
         };
         work.append(bank, slots, chk);
       }
     }
-
     function finish(ok, extra = "") {
       locked = true;
       const item = list[i];
-      if (ok) score++;
-      else if (!wrong.includes(item)) wrong.push(item);
+      if (ok) score++; else if (!wrong.includes(item)) wrong.push(item);
       const exp = document.getElementById("exp");
       exp.textContent = (extra ? extra + " | " : "") + item.en;
       exp.style.display = "block";
@@ -225,22 +204,10 @@
       document.getElementById("next").style.display = "inline-block";
       document.getElementById("retryWrong").style.display = wrong.length ? "inline-block" : "none";
     }
-
-    function nextQ() {
-      i = (i + 1) % list.length;
-      if (i === 0) score = 0;
-      show();
-    }
-
-    function startWrong() {
-      if (!wrong.length) return;
-      list = [...wrong]; wrong = []; i = 0; score = 0;
-      show();
-    }
-
-    renderFilters();
-    show();
+    function nextQ() { i = (i + 1) % list.length; if (i === 0) score = 0; show(); }
+    function startWrong() { if (!wrong.length) return; list = [...wrong]; wrong = []; i = 0; score = 0; show(); }
+    loadSet(5, 0);
   </script>
 </body>
 </html>
-
+ 
