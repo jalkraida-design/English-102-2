@@ -86,7 +86,6 @@
       { unit: 8, cat: "Graph", svg: chartIneq, q: "What does the steep red line show?", options: ["Top 5% grew fastest.", "All groups grew equally.", "Bottom beat Top 5%."], answer: 0, en: "Widening income gap" },
       { unit: 8, cat: "Conditionals", type: "gap", q: "If I _____ (be) a millionaire, I would travel everywhere.", accept: ["were", "was"], en: "Second conditional" },
       { unit: 8, cat: "Spelling", q: "Which word is spelled INCORRECTLY?", options: ["fluctuate", "savings", "profesional", "economy"], answer: 2, en: "Correct: professional" }
-    ];
       { unit: 5, cat: "Phrasal verbs", type: "gap", q: "It took me ten days to _____ my cold.", accept: ["get over"], en: "get over = recover from an illness" },
       { unit: 5, cat: "Phrasal verbs", type: "gap", q: "My father _____ smoking five years ago.", accept: ["gave up"], en: "Past tense of give up = gave up" },
       { unit: 5, cat: "Phrasal verbs", type: "gap", q: "My grandmother decided to _____ painting after retiring.", accept: ["take up"], en: "take up = start a new hobby or activity" },
@@ -114,6 +113,7 @@
       { unit: 5, cat: "Writing", q: "Which sentence keeps third-person academic style for Body 2?", options: ["You will quit if your plan is strict.", "I hate strict diets.", "Strict routines can create stress for busy adults."], answer: 2, en: "Use general nouns (busy adults); avoid I and you in body paragraphs" },
       { unit: 5, cat: "Spelling", q: "Which word is spelled INCORRECTLY?", options: ["recognition", "encouragement", "enviroment", "participation"], answer: 2, en: "Correct spelling: environment" }
 
+    ];
        let unit = 5, setIdx = 0, list = [], i = 0, score = 0, locked = false, wrong = [], picked = null;
     const norm = s => s.trim().toLowerCase().replace(/\s+/g, " ");
     const unitPool = () => questions.filter(q => q.unit === unit);
