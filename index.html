@@ -177,16 +177,31 @@
           };
           work.appendChild(b);
         });
-      } else if (kind === "gap") {
+
+              } else if (kind === "gap") {
+        const bank = document.createElement("div"); bank.className = "bank";
+        const pool = [...new Set(unitPool().filter(x => x.type === "gap").map(x => x.accept[0]))];
+        const picks = [item.accept[0], ...pool.filter(w => norm(w) !== norm(item.accept[0])).sort(() => Math.random() - 0.5).slice(0, 3)].sort(() => Math.random() - 0.5);
         const row = document.createElement("div"); row.className = "gapRow";
-        const inp = document.createElement("input"); inp.placeholder = "Type answer..."; inp.autocapitalize = "none";
+        const inp = document.createElement("input"); inp.placeholder = "Type or tap a word..."; inp.autocapitalize = "none";
+        picks.forEach(w => {
+          const c = document.createElement("button"); c.type = "button"; c.className = "chip"; c.textContent = w;
+          c.onclick = () => {
+            if (locked) return;
+            inp.value = w;
+            bank.querySelectorAll(".chip").forEach(x => x.classList.remove("picked"));
+            c.classList.add("picked");
+          };
+          bank.appendChild(c);
+        });
         const chk = document.createElement("button"); chk.className = "btn"; chk.textContent = "Check";
         chk.onclick = () => {
           if (locked) return;
           const ok = item.accept.map(norm).includes(norm(inp.value));
           finish(ok, ok ? "" : "Answer: " + item.accept[0]);
         };
-        row.append(inp, chk); work.appendChild(row);
+        row.append(inp, chk); work.append(bank, row);
+
       } else if (kind === "drag") {
         const bank = document.createElement("div"); bank.className = "bank";
         item.pairs.map(p => p[1]).sort(() => Math.random() - 0.5).forEach(w => {
