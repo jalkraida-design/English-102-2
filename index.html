@@ -1,1 +1,89 @@
-https://github.com/jalkraida-design/English-102-2/new/main
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>English 102 Practice</title>
+  <style>
+    body { font-family: system-ui, sans-serif; background: #f5f7fb; margin: 0; padding: 20px; color: #18202c; }
+    .card { max-width: 680px; margin: 0 auto; background: #fff; border-radius: 16px; padding: 22px; box-shadow: 0 6px 24px rgba(0,0,0,.07); }
+    .top { display: flex; justify-content: space-between; font-size: 14px; color: #5b6576; margin-bottom: 14px; }
+    .q { font-size: 20px; font-weight: 700; margin: 12px 0 18px; direction: ltr; text-align: left; }
+    button.opt { width: 100%; text-align: left; direction: ltr; padding: 14px; margin: 8px 0; border: 1.5px solid #d9e0ec; border-radius: 12px; background: #fff; font-size: 16px; }
+    button.opt.right { background: #e8f8ee; border-color: #22a055; }
+    button.opt.wrong { background: #fdecec; border-color: #d93838; }
+    .exp { margin-top: 14px; padding: 12px 14px; border-radius: 12px; background: #f2f5fa; direction: rtl; text-align: right; line-height: 1.6; display: none; }
+    .next { margin-top: 14px; padding: 12px 18px; border: 0; border-radius: 10px; background: #1f6feb; color: #fff; font-size: 15px; display: none; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="top"><span id="prog"></span><span id="score"></span></div>
+    <div class="q" id="q"></div>
+    <div id="opts"></div>
+    <div class="exp" id="exp"></div>
+    <button class="next" id="next" onclick="nextQ()">التالي</button>
+  </div>
+
+  <script>
+    const questions = [
+      {
+        q: "By this time tomorrow, we _____ the report.",
+        options: ["finish", "will be finishing", "finished", "have finished"],
+        answer: 1,
+        ar: "نستخدم المستقبل المستمر لوصف حدث سيكون مستمرًا عند نقطة محددة في المستقبل.",
+        en: "Future continuous: will be + verb-ing"
+      },
+      {
+        q: "The company decided to _____ its remote-work policy.",
+        options: ["revise", "revision", "revised", "revising"],
+        answer: 0,
+        ar: "بعد أداة المصدر نحتاج فعلًا مجردًا، وليس اسمًا أو صفة.",
+        en: "to + base verb (revise)"
+      }
+    ];
+
+    let i = 0, score = 0, locked = false;
+    function show() {
+      locked = false;
+      const item = questions[i];
+      document.getElementById("prog").textContent = `${i + 1} / ${questions.length}`;
+      document.getElementById("score").textContent = `الدرجة: ${score}`;
+      document.getElementById("q").textContent = item.q;
+      document.getElementById("exp").style.display = "none";
+      document.getElementById("next").style.display = "none";
+      const box = document.getElementById("opts");
+      box.innerHTML = "";
+      item.options.forEach((text, idx) => {
+        const b = document.createElement("button");
+        b.className = "opt";
+        b.textContent = text;
+        b.onclick = () => pick(idx, b);
+        box.appendChild(b);
+      });
+    }
+
+    function pick(idx, btn) {
+      if (locked) return;
+      locked = true;
+      const item = questions[i];
+      const btns = document.querySelectorAll(".opt");
+      btns[item.answer].classList.add("right");
+      if (idx === item.answer) score++;
+      else btn.classList.add("wrong");
+      const exp = document.getElementById("exp");
+      exp.innerHTML = `<div>${item.ar}</div><div dir="ltr" style="text-align:left;margin-top:6px;font-weight:600">${item.en}</div>`;
+      exp.style.display = "block";
+      document.getElementById("score").textContent = `الدرجة: ${score}`;
+      document.getElementById("next").style.display = "inline-block";
+    }
+
+    function nextQ() {
+      i = (i + 1) % questions.length;
+      if (i === 0) score = 0;
+      show();
+    }
+    show();
+  </script>
+</body>
+</html>
